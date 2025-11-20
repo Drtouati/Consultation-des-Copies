@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultation des Copies - Université de Boumerdes</title>
+    <style>
+        /* RESET ET STYLES DE BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        /* CONTAINER PRINCIPAL */
+        .main-container {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* EN-TÊTE */
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #9b59b6, #3498db);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .title {
+            font-size: 2.5em;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* CONTENU DES PAGES */
+        .page {
+            display: none;
+            min-height: 500px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* PAGE DE CONNEXION */
+        .login-container {
+            padding: 50px 30px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .login-box {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e9ecef;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .input-field:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* PAGE DES RÉSULTATS */
+        .results-container {
+            padding: 30px;
+        }
+
+        .student-info {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+        }
+
+        .student-code {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .student-details {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+
+        /* SECTIONS D'IMAGES */
+        .section {
+            margin-bottom: 40px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f1f2f6;
+        }
+
+        .section-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            display: inline-block;
+        }
+
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .image-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .image-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .image-placeholder {
+            height: 250px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #7f8c8d;
+            font-size: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.3) 50%, transparent 60%);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .image-label {
+            padding: 15px;
+            text-align: center;
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* NOTE */
+        .grade-container {
+            text-align: center;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .grade-label {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .grade-value {
+            font-size: 3em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3498db, #9b59b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* QR CODE */
+        .qr-section {
+            text-align: center;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .qr-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .qr-description {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .qr-code-placeholder {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #e0e0e0, #f5f5f5);
+            margin: 0 auto 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #7f8c8d;
+            font-weight: 500;
+            border: 2px dashed #bdc3c7;
+        }
+
+        /* BOUTON RETOUR */
+        .back-btn {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            margin-top: 20px;
+        }
+
+        .back-btn:hover {
+            box-shadow: 0 5px 15px rgba(149, 165, 166, 0.3);
+        }
+
+        /* MESSAGE D'ERREUR */
+        .error-message {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .main-container {
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .title {
+                font-size: 2em;
+            }
+            
+            .login-container {
+                padding: 30px 20px;
+            }
+            
+            .login-box {
+                padding: 30px 20px;
+            }
+            
+            .results-container {
+                padding: 20px;
+            }
+            
+            .images-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .grade-value {
+                font-size: 2.5em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .title {
+                font-size: 1.7em;
+            }
+            
+            .logo {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+            
+            .input-field, .btn {
+                padding: 12px 15px;
+            }
+        }
+
+        /* ANIMATIONS */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* PIED DE PAGE */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9em;
+            border-top: 1px solid #f1f2f6;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container fade-in">
+        <!-- EN-TÊTE -->
+        <div class="header">
+            <div class="logo-container">
+                <div class="logo">UB</div>
+                <div>
+                    <h1 class="title">Consultation des Copies</h1>
+                    <p class="subtitle">Université de Boumerdes</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE DE CONNEXION -->
+        <div id="loginPage" class="page active">
+            <div class="login-container">
+                <div class="login-box">
+                    <h2 style="text-align: center; margin-bottom: 30px; color: #2c3e50;">Accès Étudiant</h2>
+                    
+                    <div class="input-group">
+                        <label class="input-label" for="studentCode">Matricule</label>
+                        <input type="text" id="studentCode" class="input-field" placeholder="Ex: UN35XXXXX" autocomplete="off">
+                    </div>
+                    
+                    <button class="btn" id="loginBtn">Se connecter</button>
+                    
+                    <div class="error-message" id="errorMessage">
+                        Matricule non reconnu. Veuillez vérifier et réessayer.
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 20px; color: #7f8c8d;">
+                        <p>Entrez votre matricule pour accéder à vos copies d'examen</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE DES RÉSULTATS -->
+        <div id="resultPage" class="page">
+            <div class="results-container">
+                <!-- Informations étudiant -->
+                <div class="student-info">
+                    <div class="student-code" id="studentCodeDisplay">UN35012025212131040812</div>
+                    <div class="student-details" id="studentDetails">Étudiant - Université de Boumerdes</div>
+                </div>
+
+                <!-- Copies d'examen -->
+                <div class="section">
+                    <h3 class="section-title">Votre Copie d'Examen</h3>
+                    <div class="images-grid">
+                        <div class="image-card">
+                            <div class="image-placeholder" id="copieRecto">Recto de la copie</div>
+                            <div class="image-label">Recto</div>
+                        </div>
+                        <div class="image-card">
+                            <div class="image-placeholder" id="copieVerso">Verso de la copie</div>
+                            <div class="image-label">Verso</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Corrigé type -->
+                <div class="section">
+                    <h3 class="section-title">Corrigé Type</h3>
+                    <div class="images-grid">
+                        <div class="image-card">
+                            <div class="image-placeholder" id="corrigeType">Corrigé de l'examen</div>
+                            <div class="image-label">Corrigé Officiel</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Note -->
+                <div class="grade-container">
+                    <div class="grade-label">Note Finale</div>
+                    <div class="grade-value" id="gradeValue">15.5</div>
+                    <div style="margin-top: 10px; opacity: 0.8;">sur 20</div>
+                </div>
+
+                <!-- Réclamation -->
+                <div class="qr-section">
+                    <h3 class="qr-title">Formulaire de Réclamation</h3>
+                    <p class="qr-description">
+                        Si vous souhaitez contester votre note, scannez le code QR ci-dessous 
+                        pour accéder au formulaire de réclamation.
+                    </p>
+                    <div class="qr-code-placeholder" id="qrCodeDisplay">
+                        QR Code Réclamation
+                    </div>
+                    <p style="color: #7f8c8d; font-size: 0.9em;">
+                        Date limite: 7 jours après publication des notes
+                    </p>
+                </div>
+
+                <!-- Bouton retour -->
+                <button class="btn back-btn" id="backBtn">Retour à l'accueil</button>
+            </div>
+        </div>
+
+        <!-- PIED DE PAGE -->
+        <div class="footer">
+            <p>© 2024 Université de Boumerdes - Tous droits réservés</p>
+            <p style="margin-top: 5px; font-size: 0.8em;">Système de consultation des copies v1.0</p>
+        </div>
+    </div>
+
+    <script>
+        // Base de données des étudiants avec matricules
+        const students = {
+            "UN35012025212131040812": {
+                note: "15.5",
+                nom: "Étudiant Université Boumerdes",
+                formation: "Université de Boumerdes",
+                copieRecto: "images/copie_recto.jpg",
+                copieVerso: "images/copie_verso.jpg",
+                corrige: "images/corrige_maths.jpg"
+            },
+            "UN35012025212131040813": {
+                note: "18.0",
+                nom: "Étudiant Université Boumerdes",
+                formation: "Université de Boumerdes",
+                copieRecto: "images/copie_recto.jpg",
+                copieVerso: "images/copie_verso.jpg",
+                corrige: "images/corrige_maths.jpg"
+            },
+            "UN35012025212131040814": {
+                note: "12.0",
+                nom: "Étudiant Université Boumerdes",
+                formation: "Université de Boumerdes",
+                copieRecto: "images/copie_recto.jpg",
+                copieVerso: "images/copie_verso.jpg",
+                corrige: "images/corrige_maths.jpg"
+            },
+            "UN35012025212131040815": {
+                note: "16.5",
+                nom: "Étudiant Université Boumerdes",
+                formation: "Université de Boumerdes",
+                copieRecto: "images/copie_recto.jpg",
+                copieVerso: "images/copie_verso.jpg",
+                corrige: "images/corrige_maths.jpg"
+            }
+        };
+
+        // Références aux éléments du DOM
+        const loginPage = document.getElementById('loginPage');
+        const resultPage = document.getElementById('resultPage');
+        const studentCodeInput = document.getElementById('studentCode');
+        const loginBtn = document.getElementById('loginBtn');
+        const backBtn = document.getElementById('backBtn');
+        const studentCodeDisplay = document.getElementById('studentCodeDisplay');
+        const studentDetails = document.getElementById('studentDetails');
+        const gradeValue = document.getElementById('gradeValue');
+        const errorMessage = document.getElementById('errorMessage');
+        const copieRecto = document.getElementById('copieRecto');
+        const copieVerso = document.getElementById('copieVerso');
+        const corrigeType = document.getElementById('corrigeType');
+        const qrCodeDisplay = document.getElementById('qrCodeDisplay');
+
+        // Fonction pour afficher une page
+        function showPage(page) {
+            // Cacher toutes les pages
+            loginPage.classList.remove('active');
+            resultPage.classList.remove('active');
+            
+            // Afficher la page demandée
+            page.classList.add('active');
+            
+            // Animation de fondu
+            page.classList.add('fade-in');
+            setTimeout(() => {
+                page.classList.remove('fade-in');
+            }, 500);
+        }
+
+        // Gestionnaire de connexion
+        loginBtn.addEventListener('click', function() {
+            const matricule = studentCodeInput.value.trim().toUpperCase();
+            
+            if (matricule === "") {
+                showError("Veuillez entrer votre matricule");
+                return;
+            }
+            
+            if (students[matricule]) {
+                // Afficher les informations de l'étudiant
+                const student = students[matricule];
+                studentCodeDisplay.textContent = matricule;
+                studentDetails.textContent = `${student.nom} - ${student.formation}`;
+                gradeValue.textContent = student.note;
+                
+                // Mettre à jour les placeholders avec les noms de fichiers
+                copieRecto.textContent = student.copieRecto;
+                copieVerso.textContent = student.copieVerso;
+                corrigeType.textContent = student.corrige;
+                qrCodeDisplay.textContent = `QR Code: ${matricule}`;
+                
+                // Afficher la page des résultats
+                showPage(resultPage);
+                errorMessage.style.display = 'none';
+            } else {
+                showError("Matricule non reconnu");
+            }
+        });
+
+        // Bouton retour
+        backBtn.addEventListener('click', function() {
+            showPage(loginPage);
+            studentCodeInput.value = '';
+            studentCodeInput.focus();
+        });
+
+        // Afficher un message d'erreur
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            
+            // Masquer l'erreur après 5 secondes
+            setTimeout(() => {
+                errorMessage.style.display = 'none';
+            }, 5000);
+        }
+
+        // Permettre la connexion avec la touche Entrée
+        studentCodeInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                loginBtn.click();
+            }
+        });
+
+        // Au chargement de la page, afficher la page de login
+        showPage(loginPage);
+        
+        // Focus automatique sur le champ de matricule
+        studentCodeInput.focus();
+    </script>
+</body>
+</html>
